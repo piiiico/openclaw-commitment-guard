@@ -18,7 +18,8 @@
  */
 
 import type { OpenClawPluginApi } from "openclaw/plugin-sdk/core";
-import { Type } from "openclaw/plugin-sdk/schema";
+import { jsonResult } from "openclaw/plugin-sdk/core";
+import { Type } from "typebox";
 import { scorePackages, type AuditResult, type PackageScore } from "./scorer.js";
 
 type PluginConfig = {
@@ -259,6 +260,7 @@ const plugin = {
     // ── commitment_audit tool ────────────────────────────────
     api.registerTool({
       name: "commitment_audit",
+      label: "Commitment Audit",
       description:
         "Audit npm or PyPI packages for supply-chain risk using behavioral commitment scores. " +
         "Scores packages on maintainer longevity, release consistency, download momentum, and " +
@@ -279,9 +281,9 @@ const plugin = {
         const ecosystem = params.ecosystem ?? "npm";
         try {
           const result = await scorePackages(cfg.apiUrl, params.packages, ecosystem);
-          return formatAuditTable(result);
+          return jsonResult(formatAuditTable(result));
         } catch (err) {
-          return `Audit failed: ${err instanceof Error ? err.message : String(err)}`;
+          return jsonResult(`Audit failed: ${err instanceof Error ? err.message : String(err)}`);
         }
       },
     });
