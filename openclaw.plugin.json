@@ -1,0 +1,57 @@
+{
+  "id": "commitment-guard",
+  "name": "Commitment Guard",
+  "description": "Blocks risky skill and plugin installs using behavioral commitment scores from the Commit protocol. Scores npm/PyPI packages on maintainer longevity, release consistency, download momentum, and contributor depth — signals that are expensive to fake.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiUrl": {
+        "type": "string",
+        "default": "https://poc-backend.amdal-dev.workers.dev"
+      },
+      "blockThreshold": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 30
+      },
+      "warnThreshold": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 50
+      },
+      "blockOnCritical": {
+        "type": "boolean",
+        "default": true
+      },
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "uiHints": {
+    "apiUrl": {
+      "label": "Commit API URL",
+      "help": "Endpoint for the Commit behavioral scoring backend."
+    },
+    "blockThreshold": {
+      "label": "Block Threshold",
+      "help": "Packages scoring below this value are blocked. Default 30/100."
+    },
+    "warnThreshold": {
+      "label": "Warn Threshold",
+      "help": "Packages scoring below this value get a warning finding. Default 50/100."
+    },
+    "blockOnCritical": {
+      "label": "Block on Critical Risk",
+      "help": "Automatically block packages flagged CRITICAL (e.g. sole maintainer + high downloads)."
+    },
+    "enabled": {
+      "label": "Enabled",
+      "help": "Toggle the guard on/off without uninstalling."
+    }
+  }
+}

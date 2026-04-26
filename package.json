@@ -1,0 +1,51 @@
+{
+  "name": "@amdal/openclaw-commitment-guard",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Block risky skill and plugin installs based on behavioral commitment scores. Content is free to fake — commitment is not.",
+  "main": "dist/index.js",
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    },
+    "build": {
+      "openclawVersion": "2026.4.5",
+      "pluginSdkVersion": "2026.4.5"
+    }
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "security",
+    "supply-chain",
+    "commitment",
+    "trust",
+    "reputation"
+  ],
+  "author": "Håkon Åmdal <hakon@amdal.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hawkaa/openclaw-commitment-guard"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "openclaw": "^2026.4.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "@types/node": "^24.8.1"
+  }
+}
